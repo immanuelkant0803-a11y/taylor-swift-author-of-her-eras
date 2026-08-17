@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>V2 Material Wall — Taylor Swift Editorial Study</title>
+    <style>
+      @font-face { font-family:"Bodoni Moda Local"; src:url("assets/fonts/BodoniModa-Variable.ttf") format("truetype"); font-style:normal; font-weight:400 900; font-display:swap; }
+      @font-face { font-family:"Bodoni Moda Local"; src:url("assets/fonts/BodoniModa-Italic-Variable.ttf") format("truetype"); font-style:italic; font-weight:400 900; font-display:swap; }
+      @font-face { font-family:"IBM Plex Sans Local"; src:url("assets/fonts/IBMPlexSans-Variable.ttf") format("truetype"); font-style:normal; font-weight:300 600; font-display:swap; }
+      :root { --ink:#181310; --paper:#e8e0d3; --paper-dim:#cfc4b5; --red:#6f2b35; --gold:#9f875f; --line:rgba(232,224,211,.22); --display:"Bodoni Moda Local",Georgia,serif; --body:"IBM Plex Sans Local","Helvetica Neue",sans-serif; }
+      * { box-sizing:border-box; }
+      html { background:var(--ink); }
+      body { margin:0; color:var(--paper); background:var(--ink); font-family:var(--body); font-weight:300; }
+      body::before { content:""; position:fixed; inset:0; z-index:10; pointer-events:none; opacity:.045; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode:soft-light; }
+      a { color:inherit; }
+      .shell { width:min(92vw,1480px); margin:0 auto; }
+      header { min-height:72vh; display:grid; align-content:end; padding:96px 0 64px; border-bottom:1px solid var(--line); }
+      .eyebrow,.label,.status,.meta { font-size:10px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; }
+      h1 { max-width:1100px; margin:22px 0 34px; font-family:var(--display); font-size:clamp(64px,10vw,170px); font-weight:400; line-height:.78; letter-spacing:-.065em; }
+      .intro { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:end; }
+      .intro p { max-width:580px; margin:0; color:var(--paper-dim); font-family:var(--display); font-size:clamp(20px,2.4vw,34px); line-height:1.24; }
+      .key { justify-self:end; display:grid; grid-template-columns:auto auto; gap:10px 24px; font-size:10px; letter-spacing:.14em; text-transform:uppercase; }
+      .key i { width:10px; height:10px; background:var(--gold); }
+      .key i.reserve { background:transparent; border:1px solid var(--paper-dim); }
+      .key i.reject { background:var(--red); }
+      main { padding:48px 0 140px; }
+      .wall-heading { display:flex; justify-content:space-between; gap:30px; margin:80px 0 24px; padding-bottom:16px; border-bottom:1px solid var(--line); }
+      .wall-heading h2 { margin:0; font-family:var(--display); font-size:clamp(34px,4vw,64px); font-weight:400; letter-spacing:-.04em; }
+      .wall-heading p { max-width:460px; margin:8px 0 0; color:var(--paper-dim); font-size:13px; line-height:1.55; }
+      .grid { display:grid; grid-template-columns:repeat(12,1fr); gap:18px; }
+      figure { position:relative; grid-column:span 4; margin:0; border-top:1px solid var(--line); padding-top:10px; }
+      figure.wide { grid-column:span 8; }
+      figure.narrow { grid-column:span 3; }
+      figure.hero { grid-column:span 6; }
+      .image { position:relative; height:clamp(320px,42vw,620px); overflow:hidden; background:#161310; }
+      .wide .image { height:clamp(320px,35vw,520px); }
+      .narrow .image { height:clamp(420px,52vw,700px); }
+      .image img { width:100%; height:100%; object-fit:cover; filter:saturate(.55) contrast(1.08); transition:filter .3s ease, transform 1s cubic-bezier(.22,1,.36,1); }
+      figure:hover img { filter:saturate(.9) contrast(1.02); transform:scale(1.015); }
+      .crop-origin img { object-position:center 35%; }
+      .crop-formal img { object-position:0 42%; filter:grayscale(.82) sepia(.12) saturate(.48) contrast(1.06); }
+      .crop-speak img { object-position:center 55%; }
+      .crop-red img { object-position:57% 40%; }
+      .crop-gma img { object-position:center top; }
+      .crop-reputation img { object-position:center 58%; }
+      .crop-inner img { object-position:center 20%; }
+      .crop-legacy img { object-position:center 20%; }
+      .status { position:absolute; top:14px; left:0; padding:7px 10px; color:var(--ink); background:var(--gold); }
+      .status.reserve { color:var(--paper); background:rgba(10,9,8,.82); border:1px solid var(--paper-dim); }
+      .status.reject { color:var(--paper); background:var(--red); }
+      figcaption { display:grid; grid-template-columns:auto 1fr; gap:22px; padding:16px 0 30px; }
+      .index { font-family:var(--display); font-size:30px; color:var(--gold); }
+      .caption strong { display:block; margin-bottom:7px; font-family:var(--display); font-size:22px; font-weight:400; }
+      .caption p { margin:0 0 11px; color:var(--paper-dim); font-size:12px; line-height:1.5; }
+      .meta { color:var(--gold); font-size:8px; line-height:1.6; }
+      .rule { margin-top:80px; padding:34px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); display:grid; grid-template-columns:1fr 2fr; gap:40px; }
+      .rule h3 { margin:0; font-family:var(--display); font-size:36px; font-weight:400; }
+      .rule ol { margin:0; padding-left:18px; display:grid; grid-template-columns:1fr 1fr; gap:18px 48px; color:var(--paper-dim); font-size:13px; line-height:1.55; }
+      footer { padding:40px 0 80px; display:flex; justify-content:space-between; color:var(--paper-dim); font-size:10px; letter-spacing:.1em; text-transform:uppercase; }
+      @media (max-width:850px) { .intro,.rule { grid-template-columns:1fr; } .key { justify-self:start; margin-top:30px; } figure,figure.wide,figure.narrow,figure.hero { grid-column:span 12; } .rule ol { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell">
+        <p class="eyebrow">V2 · Image audit · 06 August 2026</p>
+        <h1>Material<br />Wall.</h1>
+        <div class="intro">
+          <p>Every image has a narrative job. Timeline coverage alone is not a reason to lower the visual standard.</p>
+          <div class="key" aria-label="Decision key"><i></i><span>Use</span><i class="reserve"></i><span>Reserve</span><i class="reject"></i><span>Reject</span></div>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="wall-heading"><div><span class="label">01 · Promoted material</span><h2>The images that carry V2.</h2></div><p>Licensed photographs are downloaded locally and treated as editorial source material. The official site is a reference for information architecture only.</p></div>
+      <section class="grid" aria-label="Promoted images">
+        <figure class="hero">
+          <div class="image crop-formal"><img src="assets/taylor-concept/candidates/formal-portrait-2019-glenn-francis.jpg" alt="Formal portrait of Taylor Swift at the 2019 iHeartRadio Music Awards" /><span class="status">Primary portrait</span></div>
+          <figcaption><span class="index">P1</span><div class="caption"><strong>Portrait / person before the world</strong><p>A formal, direct image for the second screen. Warm near-monochrome grading suppresses the event backdrop and lets expression carry the page.</p><span class="meta">Glenn Francis · CC BY-SA 4.0 · 3325×4431</span></div></figcaption>
+        </figure>
+        <figure class="narrow">
+          <div class="image crop-origin"><img src="assets/taylor-concept/candidates/story-2006-dwight-mccann.jpg" alt="Taylor Swift performing with an acoustic guitar in 2006" /><span class="status">Use small</span></div>
+          <figcaption><span class="index">01</span><div class="caption"><strong>Origin / evidence object</strong><p>Never full bleed. A tactile 2006 contact print beside the first authorship note.</p><span class="meta">Dwight McCann · CC BY-SA 2.5 · 552×368</span></div></figcaption>
+        </figure>
+        <figure class="wide">
+          <div class="image crop-speak"><img src="assets/taylor-concept/candidates/speak-now-2011.jpg" alt="Taylor Swift performing during the Speak Now Tour in 2011" /><span class="status">Use</span></div>
+          <figcaption><span class="index">02</span><div class="caption"><strong>Authorship / cinematic hinge</strong><p>The negative space carries moving type; the figure remains human, not monumental.</p><span class="meta">dephisticate · CC BY 2.0 · 4928×3264</span></div></figcaption>
+        </figure>
+        <figure>
+          <div class="image crop-red"><img src="assets/taylor-concept/candidates/red-2013.jpg" alt="Taylor Swift performing during the Red Tour in 2013" /><span class="status">Use crop</span></div>
+          <figcaption><span class="index">03</span><div class="caption"><strong>Reinvention / red rupture</strong><p>A moving crop inside the era rail, not a wallpaper section.</p><span class="meta">Jana Zills · CC BY 2.0 · 3264×2448</span></div></figcaption>
+        </figure>
+        <figure class="narrow">
+          <div class="image crop-gma"><img src="assets/taylor-concept/candidates/gma-2012-paolo-v.jpg" alt="Taylor Swift at Good Morning America in 2012" /><span class="status">Use narrow</span></div>
+          <figcaption><span class="index">04</span><div class="caption"><strong>Red transition / portrait column</strong><p>Strong gaze and color cue; source size limits it to a narrow editorial strip.</p><span class="meta">Paolo Villanueva · CC BY 2.0 · 954×1314</span></div></figcaption>
+        </figure>
+        <figure class="wide">
+          <div class="image crop-reputation"><img src="assets/taylor-concept/candidates/reputation-2018.jpg" alt="Taylor Swift performing in a stadium during the Reputation Tour" /><span class="status">Use selectively</span></div>
+          <figcaption><span class="index">05</span><div class="caption"><strong>Production / scale system</strong><p>A deep obsidian-blue grade turns spectacle into evidence of stage architecture.</p><span class="meta">Michael Hicks · CC BY 2.0 · 4032×3024</span></div></figcaption>
+        </figure>
+        <figure class="hero">
+          <div class="image crop-inner"><img src="assets/taylor-concept/candidates/folklore-portrait-2023.jpg" alt="Taylor Swift in a blue dress during the folklore set of The Eras Tour" /><span class="status">Use</span></div>
+          <figcaption><span class="index">06</span><div class="caption"><strong>Inner World / quiet portrait</strong><p>The audience lights stay present, but the pace drops to a single breath.</p><span class="meta">Paolo V · CC BY 2.0 · 2198×3012</span></div></figcaption>
+        </figure>
+        <figure class="hero">
+          <div class="image crop-legacy"><img src="assets/taylor-concept/candidates/folklore-close-2023.jpg" alt="Taylor Swift against thousands of audience lights during The Eras Tour" /><span class="status">Legacy hero</span></div>
+          <figcaption><span class="index">07</span><div class="caption"><strong>Legacy / figure becomes world</strong><p>The strongest V2 closing image: fabric, stillness and a field of people.</p><span class="meta">Paolo V · CC BY 2.0 · 2392×2983</span></div></figcaption>
+        </figure>
+      </section>
+
+      <div class="wall-heading"><div><span class="label">02 · Editorial discipline</span><h2>What stays off the page.</h2></div><p>Rejecting a technically large image is as important as finding one. Composition, rights and narrative function outrank chronology.</p></div>
+      <section class="grid" aria-label="Reserved and rejected images">
+        <figure>
+          <div class="image"><img src="assets/taylor-concept/candidates/fearless-2009.jpg" alt="Taylor Swift performing in 2009" /><span class="status reserve">Reserve</span></div>
+          <figcaption><span class="index">R1</span><div class="caption"><strong>Fearless 2009</strong><p>Historically useful, visually below the V2 premium threshold at 480×640.</p><span class="meta">jennnnnyf · CC BY-SA 2.0</span></div></figcaption>
+        </figure>
+        <figure class="wide">
+          <div class="image"><img src="assets/taylor-concept/candidates/1989-2015.jpg" alt="Taylor Swift performing during the 1989 World Tour" /><span class="status reject">Reject</span></div>
+          <figcaption><span class="index">R2</span><div class="caption"><strong>1989 2015</strong><p>High resolution cannot repair a spectator head, a competing video screen and weak authorship framing.</p><span class="meta">James Honeyball · CC BY-SA 2.0</span></div></figcaption>
+        </figure>
+      </section>
+
+      <section class="rule">
+        <h3>The five-part image test.</h3>
+        <ol><li>Does it prove a chapter proposition?</li><li>Can the available resolution support its intended scale?</li><li>Does the crop leave room for language?</li><li>Can the license and author remain visibly attributable?</li><li>Does it deepen the system instead of repeating spectacle?</li></ol>
+      </section>
+    </main>
+    <footer class="shell"><span>Independent editorial study · not affiliated or endorsed</span><a href="index.html">Open the study →</a></footer>
+  </body>
+</html>
